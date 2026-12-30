@@ -1,0 +1,261 @@
+/* Página de links da Esteadeb. Cores, fontes e formas do site esteadeb.org.br. */
+
+@font-face {
+  font-family: Nunito;
+  src: url("../assets/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../assets/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: only light;
+
+  /* Cores */
+  --marinho: #16305e;
+  --marinho-texto: #0f2d6b;
+  --dourado: #f5a800;
+  --fundo: #f9fafb;
+  --branco: #fff;
+  --texto: #4a5565;
+  --borda: #e5e7eb;
+
+  /* Fontes */
+  --titulo: Nunito, ui-sans-serif, system-ui, sans-serif;
+  --corpo: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Formas */
+  --raio-icone: 14px;
+  --raio-botao: 20px;
+  --raio-painel: 40px;
+  --margem: 16px;
+  --sombra: 0 1px 2px rgb(22 48 94 / .06), 0 6px 18px rgb(22 48 94 / .06);
+  --sombra-alta: 0 2px 4px rgb(22 48 94 / .08), 0 14px 30px rgb(22 48 94 / .14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1rem/1.5 var(--corpo);
+  -webkit-text-size-adjust: 100%;
+}
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.icone {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icone--marca { fill: currentColor; stroke: none; }
+
+:focus-visible { outline: 3px solid var(--dourado); outline-offset: 3px; }
+
+/* ---------- Identidade ---------- */
+
+.painel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: max(28px, env(safe-area-inset-top)) var(--margem) 60px;
+  background: var(--marinho);
+  color: var(--branco);
+  text-align: center;
+  border-radius: 0 0 var(--raio-painel) var(--raio-painel);
+}
+
+/* Raios do banner do site, saindo de trás do logo */
+.painel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 80px;
+  width: 1100px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(rgb(255 255 255 / .06) 0 9deg, transparent 9deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000 12%, transparent 72%);
+  mask: radial-gradient(closest-side, #000 12%, transparent 72%);
+}
+
+.painel__logo {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 16px;
+  background: var(--branco);
+  border-radius: 32px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / .22);
+}
+
+.painel__logo img { width: auto; height: 76px; }
+
+.painel h1 {
+  font: 900 2.125rem/1.1 var(--titulo);
+  letter-spacing: -.025em;
+}
+
+.painel__nome {
+  max-width: 19em;
+  margin: 8px auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.painel__desde {
+  margin-top: 6px;
+  color: var(--dourado);
+  font-weight: 700;
+}
+
+/* ---------- Links ---------- */
+
+.links {
+  position: relative;
+  max-width: 560px;
+  margin: -32px auto 0;
+  padding: 0 var(--margem) 32px;
+}
+
+.grupo + .grupo { margin-top: 30px; }
+
+.grupo h2 {
+  margin: 0 4px 12px;
+  color: var(--marinho);
+  font: 900 1.25rem/1.2 var(--titulo);
+  letter-spacing: -.02em;
+}
+
+.grupo ul { display: grid; gap: 12px; }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-botao);
+  box-shadow: var(--sombra);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.link__icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  background: var(--marinho);
+  color: var(--dourado);
+  border-radius: var(--raio-icone);
+}
+
+.link__texto { flex: 1; min-width: 0; line-height: 1.35; }
+
+.link__texto strong {
+  display: block;
+  color: var(--marinho);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.link__texto span { display: block; font-size: .9375rem; overflow-wrap: anywhere; }
+
+.link__seta { width: 20px; height: 20px; color: var(--marinho); transition: transform .18s ease; }
+
+.link:active { transform: scale(.98); }
+
+@media (hover: hover) {
+  .link:hover { transform: translateY(-2px); border-color: var(--dourado); box-shadow: var(--sombra-alta); }
+  .link:hover .link__seta { transform: translateX(3px); }
+}
+
+/* Ação principal: só um por página */
+.link--principal {
+  min-height: 88px;
+  background: var(--dourado);
+  border-color: var(--dourado);
+  color: var(--marinho-texto);
+  box-shadow: 0 12px 28px rgb(245 168 0 / .32);
+}
+
+.link--principal strong { color: var(--marinho-texto); font: 900 1.25rem/1.25 var(--titulo); letter-spacing: -.01em; }
+.link--principal .link__texto span { font-weight: 600; }
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 var(--margem) max(32px, env(safe-area-inset-bottom));
+  font-size: .875rem;
+  text-align: center;
+}
+
+/* ---------- Telas largas ---------- */
+
+@media (min-width: 900px) {
+  :root { --margem: 32px; }
+
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(340px, 5fr) 7fr;
+    grid-template-rows: 1fr auto;
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 32px;
+    column-gap: 32px;
+  }
+
+  .painel {
+    grid-row: 1 / 3;
+    position: sticky;
+    top: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100vh - 64px);
+    min-height: 440px;
+    padding: 40px;
+    border-radius: var(--raio-painel);
+  }
+
+  .painel::before { top: calc(50% - 90px); width: 1400px; }
+  .painel__logo { width: 144px; height: 144px; margin-bottom: 24px; border-radius: 40px; }
+  .painel__logo img { height: 106px; }
+  .painel h1 { font-size: 3rem; }
+  .painel__nome { font-size: 1.1875rem; }
+
+  .links { width: 100%; max-width: 620px; margin: 0 auto; padding: 16px 0 32px; }
+  .rodape { padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
