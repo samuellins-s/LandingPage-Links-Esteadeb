@@ -22,6 +22,7 @@ Tudo fica em `index.html`. Cada botão é um bloco `<li>`:
 
 - **Ícones:** `matricula`, `promocao`, `evento`, `livro`, `formatura`, `modalidades`, `site`, `email`, `local`, `whatsapp`, `instagram`, `youtube`. Nos três últimos, use `class="icone icone--marca"`.
 - **Link com prazo:** ponha `data-ate="2027-01-31T23:59:59-03:00"` no `<li>` e o botão some sozinho depois da data.
+- **Seção em destaque:** `grupo grupo--destaque` no `<section>` deixa o fundo azul-marinho. O selo dourado é `<em class="selo">Texto</em>` antes do `<strong>`.
 - **Botão dourado:** `link link--principal`. Use em um só link por página.
 
 ## Identidade visual
