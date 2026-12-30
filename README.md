@@ -1,3 +1,5 @@
+[![Página de links da Esteadeb no computador e no celular](docs/banner.jpg)](https://esteadeb-links.vercel.app)
+
 # Página de links da Esteadeb
 
 Página com todos os links da [Esteadeb](https://www.esteadeb.org.br), feita para a biografia do Instagram. HTML, CSS e JavaScript puros, sem etapa de build. Hospedada na Vercel.
@@ -46,6 +48,7 @@ index.html          Página e links
 css/estilo.css      Estilos
 js/validade.js      Esconde os links com prazo vencido
 assets/             Logo, imagem de compartilhamento e fontes
+docs/               Banner deste README (não vai para o site)
 ```
 
 ## Ver no computador
