@@ -1,6 +1,10 @@
 # Página de links da Esteadeb
 
-Página com todos os links da [Esteadeb](https://www.esteadeb.org.br), feita para a biografia do Instagram. HTML, CSS e JavaScript puros, sem etapa de build. Hospedada na Vercel: cada envio para a branch `main` atualiza a página no ar.
+Página com todos os links da [Esteadeb](https://www.esteadeb.org.br), feita para a biografia do Instagram. HTML, CSS e JavaScript puros, sem etapa de build. Hospedada na Vercel.
+
+**No ar:** https://esteadeb-links.vercel.app
+
+A publicação copia a branch `main` deste repositório, mas ainda não é automática: enquanto o projeto `esteadeb-links` da Vercel não estiver conectado ao GitHub, cada mudança precisa de uma nova publicação.
 
 ## Trocar, incluir ou remover um link
 
